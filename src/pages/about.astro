@@ -1,19 +1,35 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<Layout
-	title="À propos"
-	description="À propos de Galimatias"
-	pubDate={new Date('2026-11-28')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		<strong>Galimatias</strong> est un blog personnel et indépendant consacré à l'ingénierie
-		logicielle, aux systèmes distribués, à l'IA et à la vie démocratique.
-	</p>
-	<p>
-		L'objectif est simple : chercher la justesse et la clarté, tout en gardant un peu de légèreté.
-	</p>
-</Layout>
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`À propos — ${SITE_TITLE}`}
+			description="À propos de Galimatias."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>À propos</h1>
+			<p>
+				Bonjour, je suis ingénieur logiciel et entrepreneur. J'ai co-fondé
+				<a href="https://quickwit.io">Quickwit</a>,
+				<a href="https://www.meilleurecopro.com">MeilleureCopro.com</a> et
+				<a href="https://www.yanport.com">Yanport.com</a>, et contribué par le passé à
+				<a href="https://www.regardscitoyens.org">Regards Citoyens</a>
+				(<a href="https://www.nosdeputes.fr">NosDéputés.fr</a>).
+			</p>
+			<p>
+				Je suis curieux de tout, avec des centres d'intérêt qui tournent naturellement autour de
+				l'informatique, de l'IA et de la politique.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
