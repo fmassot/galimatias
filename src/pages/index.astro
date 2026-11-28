@@ -1,0 +1,28 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Bienvenue sur Galimatias</h1>
+			<p>
+				<em>Galimatias</em>, n. m. — discours confus et embrouillé. Ici, on essaie justement de faire
+				l'inverse : écrire clair sur l'ingénierie logicielle, la tech, la politique et ce que l'IA
+				change au débat public, sans trop se prendre au sérieux.
+			</p>
+			<p>
+				Parcourir les <a href="/blog">articles</a> ou en savoir plus <a href="/about">à propos</a>.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
