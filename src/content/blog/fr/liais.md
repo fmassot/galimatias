@@ -42,7 +42,7 @@ Si cette carte des prix s'est créée en moins de 15 minutes, l'Open Data y est 
 
 Il manquait pourtant une pierre à l'édifice, et non la moindre : les annonces immobilières elles-mêmes. Celles-là restent jalousement gardées par les agrégateurs comme SeLoger.
 
-Le contraste est d'autant plus saisissant aujourd'hui. Pendant que l'État libérait les bases de données principales, les portails ont renforcé leur forteresse. Pour les acheteurs, on a encore du mal à savoir l'adresse exacte du bien, un mur anti-bot DataDome bloque dès la première requête un agent, et ceux qui ont essayé de faire des agrégateurs d'annonces se sont fait poursuivre[^4].
+Le contraste est d'autant plus saisissant aujourd'hui. Pendant que l'État libérait les bases de données principales, les portails ont renforcé leur forteresse. Pour les acheteurs, on a encore du mal à savoir l'adresse exacte du bien, un mur anti-bot DataDome bloque dès la première requête un agent, et ceux qui ont essayé de faire des agrégateurs d'annonces se sont fait poursuivre en justice[^4].
 
 Côté agences, ce n'est pas plus léger. Sans grille tarifaire publique[^5], les abonnements professionnels sur SeLoger comme sur Leboncoin semblent osciller entre **400 € et plus de 1 000 € HT par mois** par agence, pour publier des annonces que ces mêmes agences affichent déjà sur leurs propres sites.
 
