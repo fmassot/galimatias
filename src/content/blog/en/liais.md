@@ -58,6 +58,8 @@ What used to require a full engineering team and a startup's budget can now be b
 
 Fifteen years ago, with Regards Citoyens, we were fighting to pry public data open. That battle was largely won. Today, I have a feeling AI will bring down the last stronghold: property listings.
 
+François
+
 [^1]: Thanks Damien for doing an exceptional job!
 [^2]: Ballpark figure from our direct licensing negotiations at Efficity at the time (full-France coverage, multi-use and web redistribution), as IGN removed its old commercial price lists after moving to open data on January 1, 2021. On the paid model of that era, the [2013 Trojette Report to the Prime Minister](https://www.vie-publique.fr/rapport/33606-ouverture-des-donnees-publiques-les-exceptions-au-principe-de-gratuite) documented **€35 million** in total French public-data royalties in 2012, including roughly **€10 million for IGN alone** (and another €10 million for INSEE), with about 15% paid by other public bodies. I still admire the enormous work done by its author, Mohammed Adnène Trojette, thank you to him.
 [^3]: Neither [SeLoger Pro](https://pro.seloger.com/) (AVIV Group) nor Leboncoin Pro publishes a fixed public price list online: subscriptions are negotiated strictly by custom quote depending on geography, concurrent listing volume, and bundle tier. Agency reports and industry guides ([Diffuze](https://www.diffuze.fr/blog/seloger-diffusion-annonces-professionnels), [Les Outils Immo](https://www.lesoutilsimmo.fr/outils/seloger)) place a standard SeLoger subscription between **€400 and €900 excl. VAT per month**, rising past **€1,000 excl. VAT** in Paris or with paid visibility boosts.

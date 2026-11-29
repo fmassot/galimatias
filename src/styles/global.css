@@ -321,6 +321,56 @@ th {
 	white-space: nowrap;
 }
 
+/* Footnotes */
+sup a[data-footnote-ref] {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	padding: 0 0.12rem;
+	text-decoration: none;
+}
+
+.footnotes {
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--line-strong);
+	font-size: 0.85rem;
+	line-height: 1.55;
+	color: var(--text-secondary);
+}
+
+.footnotes ol {
+	margin: 0;
+	padding-left: 1.25rem;
+}
+
+.footnotes li {
+	margin-bottom: 0.6rem;
+}
+
+.footnotes li:last-child {
+	margin-bottom: 0;
+}
+
+.footnotes p {
+	margin: 0;
+}
+
+.footnotes strong {
+	color: var(--text);
+}
+
+.footnotes .data-footnote-backref {
+	margin-left: 0.25rem;
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	color: var(--text-muted);
+	text-decoration: none;
+}
+
+.footnotes .data-footnote-backref:hover {
+	color: var(--accent-strong);
+}
+
 @media (max-width: 640px) {
 	main {
 		padding: 1.75rem 1rem 3rem;
