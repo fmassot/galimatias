@@ -60,6 +60,8 @@ Fifteen years ago, with Regards Citoyens, we were waging battle to free public d
 
 François
 
+*Translated from [the French original](/blog/liais/) with Gemini Neon.*
+
 [^1]: Thanks Damien for doing an exceptional job!
 [^2]: More precisely (thanks Gemini...): going from roughly 50,000 hours of labor down to 135 hours to spin 100 pounds of cotton, a 100x to 370x gain ([Acemoglu & Johnson, NBER](https://www.nber.org/papers/w32232)), while at the macro level the British economy grew by only 0.3% to 0.5% a year.
 [^3]: Ballpark figure from our direct licensing negotiations at Efficity at the time (full-France coverage, multi-use and web redistribution), as IGN removed its old commercial price lists after moving to open data on January 1, 2021. On the paid model of that era, the [2013 Trojette Report to the Prime Minister](https://www.vie-publique.fr/rapport/33606-ouverture-des-donnees-publiques-les-exceptions-au-principe-de-gratuite) documented **€35 million** in total French public-data royalties in 2012, including roughly **€10 million for IGN alone** (and another €10 million for INSEE), with about 15% paid by other public bodies. I still admire the enormous work done by its author, Mohammed Adnène Trojette, thank you to him.
