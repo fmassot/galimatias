@@ -44,7 +44,7 @@ Yet one stone was still missing from the edifice, and not the smallest one: the 
 
 The contrast is all the starker today. While the state was opening up the core public datasets, listing portals reinforced their fortress. For buyers, it is still hard to know a property's exact address, a DataDome anti-bot wall blocks an agent on the very first request, and those who tried to build listing aggregators were taken to court[^4].
 
-For agencies, the bill isn't any lighter. With no public price list[^5], professional subscriptions on SeLoger and Leboncoin seem to hover between **€400 and €1,000+ excl. VAT per month** per agency, just to publish listings those same agencies already display on their own websites.
+For agencies, the bill isn't any lighter. No public price list[^5], professional subscriptions on SeLoger and Leboncoin seem to hover between **€400 and €1,000+ excl. VAT per month** per agency, just to publish listings those same agencies already display on their own websites.
 
 None of this is inevitable. Elsewhere in Europe, full-scale national portals prove every day that we can do better: [Boligsiden](https://www.boligsiden.dk/) in Denmark (cooperatively owned by agencies) natively combines listings, public land-registry records (*Tinglysning*), past sales, and local risks in a clean interface; [Hemnet](https://www.hemnet.se/) in Sweden displays final sale prices and full bidding histories; and [Funda](https://www.funda.nl/) in the Netherlands stands out for its clarity and transparency (price history, explicit "under offer" and "sold" statuses).
 

@@ -44,7 +44,7 @@ Il manquait pourtant une pierre à l'édifice, et non la moindre : les annonces 
 
 Le contraste est d'autant plus saisissant aujourd'hui. Pendant que l'État libérait les bases de données principales, les portails ont renforcé leur forteresse. Pour les acheteurs, on a encore du mal à savoir l'adresse exacte du bien, un mur anti-bot DataDome bloque dès la première requête un agent, et ceux qui ont essayé de faire des agrégateurs d'annonces se sont fait poursuivre en justice[^4].
 
-Côté agences, ce n'est pas plus léger. Sans grille tarifaire publique[^5], les abonnements professionnels sur SeLoger comme sur Leboncoin semblent osciller entre **400 € et plus de 1 000 € HT par mois** par agence, pour publier des annonces que ces mêmes agences affichent déjà sur leurs propres sites.
+Côté agences, ce n'est pas plus léger. Pas de grille tarifaire publique[^5], les abonnements professionnels sur SeLoger comme sur Leboncoin semblent osciller entre **400 € et plus de 1 000 € HT par mois** par agence, pour publier des annonces que ces mêmes agences affichent déjà sur leurs propres sites.
 
 Rien de tout cela n'est pourtant une fatalité. Ailleurs en Europe, de vrais portails nationaux prouvent chaque jour qu'on peut faire mieux : [Boligsiden](https://www.boligsiden.dk/) au Danemark (coopérative d'agences) croise nativement annonces, données foncières publiques (*Tinglysning*), historique des ventes et risques locaux dans une interface sobre ; [Hemnet](https://www.hemnet.se/) en Suède affiche les prix finaux de vente et le fil des enchères ; et [Funda](https://www.funda.nl/) aux Pays-Bas brille par sa clarté et sa transparence (historique de prix, statut « sous offre » ou « vendu » explicite).
 
