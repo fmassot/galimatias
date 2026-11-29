@@ -11,25 +11,37 @@ import { SITE_TITLE } from '../consts';
 		<BaseHead
 			title={`À propos — ${SITE_TITLE}`}
 			description="À propos de Galimatias."
+			lang="fr"
 		/>
 	</head>
 	<body>
-		<Header />
+		<Header lang="fr" />
 		<main>
-			<h1>À propos</h1>
+			<p class="section-label">À propos</p>
+			<h1>Qui écrit ici ?</h1>
 			<p>
-				Bonjour, je suis ingénieur logiciel et entrepreneur. J'ai co-fondé
-				<a href="https://quickwit.io">Quickwit</a>,
-				<a href="https://www.meilleurecopro.com">MeilleureCopro.com</a> et
-				<a href="https://www.yanport.com">Yanport.com</a>, et contribué par le passé à
-				<a href="https://www.regardscitoyens.org">Regards Citoyens</a>
-				(<a href="https://www.nosdeputes.fr">NosDéputés.fr</a>).
+				Bonjour, je suis ingénieur logiciel et entrepreneur. J'ai co-fondé <a href="https://quickwit.io">Quickwit</a>, <a href="https://www.meilleurecopro.com">MeilleureCopro.com</a> et <a href="https://www.yanport.com">Yanport.com</a>, et contribué par le passé à <a href="https://www.regardscitoyens.org">Regards Citoyens</a> (<a href="https://www.nosdeputes.fr">NosDéputés.fr</a>).
 			</p>
 			<p>
 				Je suis curieux de tout, avec des centres d'intérêt qui tournent naturellement autour de
 				l'informatique, de l'IA et de la politique.
 			</p>
+
+			<div class="kv-table">
+				<div class="kv-row">
+					<span class="kv-key">Cofondations</span>
+					<span class="kv-val"><a href="https://quickwit.io">Quickwit</a> &middot; <a href="https://www.meilleurecopro.com">MeilleureCopro.com</a> &middot; <a href="https://www.yanport.com">Yanport.com</a></span>
+				</div>
+				<div class="kv-row">
+					<span class="kv-key">Civic tech</span>
+					<span class="kv-val"><a href="https://www.regardscitoyens.org">Regards Citoyens</a> &middot; <a href="https://www.nosdeputes.fr">NosDéputés.fr</a></span>
+				</div>
+				<div class="kv-row">
+					<span class="kv-key">Thèmes</span>
+					<span class="kv-val">Informatique, systèmes distribués, IA, open data, politique</span>
+				</div>
+			</div>
 		</main>
-		<Footer />
+		<Footer lang="fr" />
 	</body>
 </html>

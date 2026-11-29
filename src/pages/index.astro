@@ -1,28 +1,75 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
+import { stripLangPrefix, useTranslations } from '../i18n/utils';
+
+const lang = 'fr';
+const t = useTranslations(lang);
+const posts = (await getCollection('blog', ({ id }) => id.startsWith(`${lang}/`))).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_TITLE} description={t('site.description')} lang={lang} />
+		<style>
+			.intro {
+				padding-bottom: 2rem;
+				margin-bottom: 2.25rem;
+				border-bottom: 1px solid var(--line);
+			}
+			.intro h1 {
+				font-size: 1.5rem;
+				margin-bottom: 0.6rem;
+			}
+			.intro p {
+				color: var(--text-secondary);
+				margin: 0;
+			}
+		</style>
 	</head>
 	<body>
-		<Header />
+		<Header lang={lang} />
 		<main>
-			<h1>Bienvenue sur Galimatias</h1>
-			<p>
-				<em>Galimatias</em>, n. m. — discours confus et embrouillé. Ici, on essaie justement de faire
-				l'inverse : écrire clair sur l'ingénierie logicielle, la tech, la politique et ce que l'IA
-				change au débat public, sans trop se prendre au sérieux.
-			</p>
-			<p>
-				Parcourir les <a href="/blog">articles</a> ou en savoir plus <a href="/about">à propos</a>.
-			</p>
+			<section class="intro">
+				<h1>Notes d'ingénierie, d'IA et de politique.</h1>
+				<p>
+					<em>Galimatias</em>, n. m. — discours confus et embrouillé. Ici, j'essaie justement de
+					faire l'inverse : écrire simple, juste et sans trop me prendre au sérieux.
+				</p>
+			</section>
+
+			<section>
+				<p class="section-label">Articles</p>
+				{posts.length === 0 ? (
+					<p>{t('blog.empty')}</p>
+				) : (
+					<ul class="post-list">
+						{posts.map((post) => (
+							<li class="post-row">
+								<a href={`/blog/${stripLangPrefix(post.id, lang)}/`}>
+									<span class="post-date">
+										<FormattedDate date={post.data.pubDate} lang={lang} />
+									</span>
+									<span>
+										<span class="post-title">{post.data.title}</span>
+										{post.data.description && (
+											<span class="post-desc">{post.data.description}</span>
+										)}
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</section>
 		</main>
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>

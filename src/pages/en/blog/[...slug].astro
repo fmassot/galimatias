@@ -1,0 +1,36 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { stripLangPrefix } from '../../../i18n/utils';
+import BlogPost from '../../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const allPosts = await getCollection('blog');
+	const frSlugs = new Set(
+		allPosts.filter((p) => p.id.startsWith('fr/')).map((p) => stripLangPrefix(p.id, 'fr')),
+	);
+	return allPosts
+		.filter((post) => post.id.startsWith('en/'))
+		.map((post) => {
+			const slug = stripLangPrefix(post.id, 'en');
+			return {
+				params: { slug },
+				props: {
+					post,
+					alternateHref: frSlugs.has(slug) ? `/blog/${slug}/` : '/blog',
+				},
+			};
+		});
+}
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	alternateHref: string;
+}
+
+const { post, alternateHref } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BlogPost {...post.data} lang="en" alternateHref={alternateHref}>
+	<Content />
+</BlogPost>

@@ -1,22 +1,52 @@
 ---
 import { SITE_TITLE } from '../consts';
+import { getLangFromUrl, getSwitchLangPath, type Lang, useTranslations } from '../i18n/utils';
 import HeaderLink from './HeaderLink.astro';
+
+interface Props {
+	lang?: Lang;
+	alternateHref?: string;
+}
+
+const { lang = getLangFromUrl(Astro.url), alternateHref } = Astro.props;
+const t = useTranslations(lang);
+const prefix = lang === 'en' ? '/en' : '';
+const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const switchHref = alternateHref ?? getSwitchLangPath(Astro.url.pathname, lang);
 ---
 
 <header>
-	<nav>
-		<h2>
-			<a href="/">{SITE_TITLE}</a>
-		</h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Accueil</HeaderLink>
-			<HeaderLink href="/blog">Articles</HeaderLink>
-			<HeaderLink href="/about">À propos</HeaderLink>
+	<div class="header-inner">
+		<div class="brand">
+			<a class="wordmark" href={prefix || '/'}>{SITE_TITLE}</a>
+			<span class="divider" aria-hidden="true"></span>
+			<nav class="nav-links" aria-label="Navigation">
+				<HeaderLink href={`${prefix}/blog`}>{t('nav.blog')}</HeaderLink>
+				<HeaderLink href={`${prefix}/about`}>{t('nav.about')}</HeaderLink>
+			</nav>
 		</div>
-		<div class="social-links">
-			<a href="https://github.com/fmassot/galimatias" target="_blank">
-				<span class="sr-only">Dépôt GitHub</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28">
+
+		<div class="actions">
+			<a class="pill-btn" href={switchHref} hreflang={otherLang} title={otherLang === 'en' ? 'English version' : 'Version française'}>
+				{otherLang.toUpperCase()}
+			</a>
+			<button
+				type="button"
+				class="pill-btn theme-btn"
+				id="theme-toggle"
+				aria-label="Toggle color theme"
+				title="Changer de thème"
+			>
+				<svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+				</svg>
+			</button>
+			<a class="icon-link" href="https://github.com/fmassot/galimatias" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<svg viewBox="0 0 16 16" aria-hidden="true" width="17" height="17">
 					<path
 						fill="currentColor"
 						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
@@ -24,45 +54,119 @@ import HeaderLink from './HeaderLink.astro';
 				</svg>
 			</a>
 		</div>
-	</nav>
+	</div>
 </header>
+
+<script is:inline>
+	(() => {
+		const btn = document.getElementById('theme-toggle');
+		if (!btn) return;
+		btn.addEventListener('click', () => {
+			const current = document.documentElement.getAttribute('data-theme') || 'dark';
+			const next = current === 'dark' ? 'light' : 'dark';
+			document.documentElement.setAttribute('data-theme', next);
+			localStorage.setItem('galimatias-theme', next);
+		});
+	})();
+</script>
+
 <style>
 	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		border-bottom: 1px solid var(--line);
+		background-color: var(--bg);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
-	nav {
+	.header-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: 0 1.25rem;
+		height: 60px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 1rem;
 	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
-	}
-	.social-links,
-	.social-links a {
+	.brand {
 		display: flex;
+		align-items: center;
+		gap: 0.9rem;
 	}
-	@media (max-width: 720px) {
-		.social-links {
+	.wordmark {
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1;
+		color: var(--text-strong);
+		text-decoration: none;
+	}
+	.wordmark:hover {
+		color: var(--text-strong);
+		text-decoration: none;
+	}
+	.divider {
+		width: 1px;
+		height: 16px;
+		background-color: var(--line-strong);
+	}
+	.nav-links {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.pill-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 30px;
+		min-width: 32px;
+		padding: 0 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--text-secondary);
+		background: transparent;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		cursor: pointer;
+		text-decoration: none;
+		transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+	}
+	.pill-btn:hover {
+		color: var(--text-strong);
+		background-color: var(--badge-bg);
+		border-color: var(--line-strong);
+		text-decoration: none;
+	}
+	.icon-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		color: var(--text-secondary);
+		border-radius: 6px;
+		transition: color 0.12s ease, background-color 0.12s ease;
+	}
+	.icon-link:hover {
+		color: var(--text-strong);
+		background-color: var(--badge-bg);
+	}
+	:global([data-theme='dark']) .icon-moon {
+		display: none;
+	}
+	:global([data-theme='light']) .icon-sun {
+		display: none;
+	}
+	@media (max-width: 640px) {
+		.header-inner {
+			padding: 0 1rem;
+		}
+		.icon-link {
 			display: none;
 		}
 	}

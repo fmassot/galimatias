@@ -1,0 +1,47 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`About — ${SITE_TITLE}`}
+			description="About Galimatias."
+			lang="en"
+		/>
+	</head>
+	<body>
+		<Header lang="en" />
+		<main>
+			<p class="section-label">About</p>
+			<h1>Who writes here?</h1>
+			<p>
+				Hello, I am a software engineer and entrepreneur. I co-founded <a href="https://quickwit.io">Quickwit</a>, <a href="https://www.meilleurecopro.com">MeilleureCopro.com</a>, and <a href="https://www.yanport.com">Yanport.com</a>, and previously contributed to <a href="https://www.regardscitoyens.org">Regards Citoyens</a> (<a href="https://www.nosdeputes.fr">NosDéputés.fr</a>).
+			</p>
+			<p>
+				I am curious about a bit of everything, with a particular interest in computer science, AI,
+				and politics.
+			</p>
+
+			<div class="kv-table">
+				<div class="kv-row">
+					<span class="kv-key">Co-founded</span>
+					<span class="kv-val"><a href="https://quickwit.io">Quickwit</a> &middot; <a href="https://www.meilleurecopro.com">MeilleureCopro.com</a> &middot; <a href="https://www.yanport.com">Yanport.com</a></span>
+				</div>
+				<div class="kv-row">
+					<span class="kv-key">Civic tech</span>
+					<span class="kv-val"><a href="https://www.regardscitoyens.org">Regards Citoyens</a> &middot; <a href="https://www.nosdeputes.fr">NosDéputés.fr</a></span>
+				</div>
+				<div class="kv-row">
+					<span class="kv-key">Topics</span>
+					<span class="kv-val">Computer science, distributed systems, AI, open data, politics</span>
+				</div>
+			</div>
+		</main>
+		<Footer lang="en" />
+	</body>
+</html>

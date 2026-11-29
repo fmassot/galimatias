@@ -1,16 +1,20 @@
 import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
+import { stripLangPrefix, useTranslations } from '../i18n/utils';
 
 export async function GET(context) {
-	const posts = await getCollection('blog');
+	const t = useTranslations('fr');
+	const posts = (await getCollection('blog', ({ id }) => id.startsWith('fr/'))).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
 	return rss({
 		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
+		description: t('site.description'),
 		site: context.site,
 		items: posts.map((post) => ({
 			...post.data,
-			link: `/blog/${post.id}/`,
+			link: `/blog/${stripLangPrefix(post.id, 'fr')}/`,
 		})),
 	});
 }
