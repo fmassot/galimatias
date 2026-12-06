@@ -63,3 +63,13 @@ const rssPath = lang === 'en' ? 'en/rss.xml' : 'rss.xml';
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+
+<!-- Privacy-friendly analytics (GoatCounter, prod only, no cookies) -->
+{import.meta.env.PROD && (
+	<script
+		is:inline
+		data-goatcounter="https://galimatias.goatcounter.com/count"
+		async
+		src="//gc.zgo.at/count.js"
+	></script>
+)}
