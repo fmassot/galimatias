@@ -3,7 +3,6 @@ title: "Cinq cafés, un portail immobilier et une carte des prix"
 description: "Des données verrouillées et payantes des années 2010 à l'Open Data et un portail monté en cinq cafés sur liais.fr."
 pubDate: 2026-11-28
 heroImage: '../../../assets/liais-carte-des-prix.png'
-heroImageLight: '../../../assets/liais-carte-des-prix-clair.png'
 projectUrl: 'https://liais.fr/'
 projectLabel: 'Voir liais.fr'
 ---

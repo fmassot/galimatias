@@ -3,7 +3,6 @@ title: "Five Coffees, a Real Estate Portal, and a Price Map"
 description: "From locked, pricey real estate datasets in the 2010s to French open data and a portal built over five coffees on liais.fr."
 pubDate: 2026-11-28
 heroImage: '../../../assets/liais-carte-des-prix.png'
-heroImageLight: '../../../assets/liais-carte-des-prix-clair.png'
 projectUrl: 'https://liais.fr/'
 projectLabel: 'Visit liais.fr'
 ---
